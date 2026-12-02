@@ -298,7 +298,7 @@ export default function AdminUploadPage() {
           {uploading && (
             <div className="space-y-1.5 pt-2">
               <div className="flex justify-between text-xs text-white/60">
-                <span>Mengupload ke Google Drive...</span>
+                <span>Mengupload ke Cloudinary &amp; Galeri...</span>
                 <span>{uploadProgress}%</span>
               </div>
               <div className="w-full h-2 rounded-full bg-white/[0.08] overflow-hidden">
@@ -322,7 +322,7 @@ export default function AdminUploadPage() {
                   <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
                     <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeDasharray="50" strokeDashoffset="15" strokeLinecap="round"/>
                   </svg>
-                  Mengunggah Foto ke Drive...
+                  Mengunggah Foto ke Galeri...
                 </span>
               ) : (
                 `Upload ${selectedFiles.length} Foto Sekarang`

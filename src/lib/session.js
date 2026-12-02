@@ -1,11 +1,14 @@
 import { getIronSession } from 'iron-session'
 import { cookies } from 'next/headers'
 
+const sessionPassword =
+  process.env.SESSION_SECRET ||
+  (process.env.NODE_ENV !== 'production'
+    ? 'portfolio_admin_secure_session_secret_min_32_chars_long_xyz'
+    : undefined)
+
 export const sessionOptions = {
-  password:
-    process.env.SESSION_SECRET ||
-    // Fallback for development if not provided (must be >= 32 chars)
-    'portfolio_admin_secure_session_secret_min_32_chars_long_xyz',
+  password: sessionPassword,
   cookieName: 'portfolio_admin_session',
   cookieOptions: {
     secure: process.env.NODE_ENV === 'production',

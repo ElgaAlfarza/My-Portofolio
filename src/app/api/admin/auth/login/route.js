@@ -7,7 +7,16 @@ export async function POST(request) {
     const body = await request.json()
     const { password } = body
 
-    const expectedPassword = process.env.ADMIN_PASSWORD || 'admin123'
+    const expectedPassword =
+      process.env.ADMIN_PASSWORD ||
+      (process.env.NODE_ENV !== 'production' ? 'admin123' : '')
+
+    if (!expectedPassword) {
+      return NextResponse.json(
+        { error: 'Konfigurasi server belum lengkap (ADMIN_PASSWORD belum diatur).' },
+        { status: 500 }
+      )
+    }
 
     if (!password) {
       return NextResponse.json({ error: 'Password wajib diisi.' }, { status: 400 })

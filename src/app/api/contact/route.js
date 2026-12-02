@@ -1,10 +1,13 @@
 import { NextResponse } from 'next/server'
 
 const SCOPE_LABELS = {
-  operations: 'Full-Time IT Operations & AI Specialist',
+  operations: 'Full-Time IT Operations, Full Stack & AI Specialist',
+  fullstack: 'Full Stack Web Application Development',
+  multimedia: 'Adobe Photoshop & Video Editing Production',
   simbank: 'Server Simbank Infrastructure Management',
   ml: 'Machine Learning & CNN Systems Advisory',
   qc: 'Hardware & Software Quality Control Audit',
+  document_request: 'Permintaan Persetujuan Unduh Dokumen Privat (Ijazah / Petikan Nilai)',
   other: 'General Inquiries / Professional Collaboration',
 }
 
@@ -13,7 +16,7 @@ const DESTINATION_EMAIL = 'elgaalfarezabumigora@gmail.com'
 export async function POST(request) {
   try {
     const body = await request.json()
-    const { name, email, scope, message } = body
+    const { name, email, scope, message, organization, requestedDocs } = body
 
     // Validasi input
     if (!name || !email || !message) {
@@ -32,20 +35,32 @@ export async function POST(request) {
     }
 
     const scopeLabel = SCOPE_LABELS[scope] || scope || 'Umum'
+    const isDocRequest = scope === 'document_request'
+    const docsListText = Array.isArray(requestedDocs)
+      ? requestedDocs.filter(Boolean).join(', ')
+      : typeof requestedDocs === 'string'
+      ? requestedDocs.trim()
+      : ''
 
     // Kirim payload ke FormSubmit endpoint untuk dikirimkan langsung ke Gmail Elga Alfareza
     const payload = {
       name: name.trim(),
       email: email.trim(),
       _replyto: email.trim(),
-      _subject: `[Portofolio Elga] Pesan Baru dari ${name.trim()} (${scopeLabel})`,
+      _subject: isDocRequest
+        ? `[Permintaan Dokumen Privat] ${name.trim()}${organization ? ` (${organization.trim()})` : ''}`
+        : `[Portofolio Elga] Pesan Baru dari ${name.trim()} (${scopeLabel})`,
       _template: 'table',
       _captcha: 'false',
       'Bidang Kolaborasi (Scope)': scopeLabel,
       'Nama Pengirim': name.trim(),
       'Email Pengirim': email.trim(),
+      ...(organization ? { 'Instansi / Perusahaan': String(organization).trim() } : {}),
+      ...(docsListText ? { 'Dokumen yang Diminta': docsListText } : {}),
       'Isi Pesan': message.trim(),
-      _autoresponse: `Halo ${name.trim()},\n\nTerima kasih telah menghubungi saya melalui portofolio. Pesan Anda mengenai "${scopeLabel}" telah saya terima di Gmail saya. Saya akan segera menghubungi Anda kembali.\n\nSalam hormat,\nElga Alfareza, S.Kom.\nIT Operations & AI Specialist`,
+      _autoresponse: isDocRequest
+        ? `Halo ${name.trim()},\n\nTerima kasih telah mengajukan permintaan akses dokumen privat (${docsListText || 'Ijazah / Petikan Nilai / Lampiran'}) melalui portofolio saya.\n\nPermintaan Anda telah saya terima dan akan segera saya tinjau. Jika disetujui, salinan dokumen resmi akan saya kirimkan langsung ke email Anda atau melalui WhatsApp (+62 852-3820-8849).\n\nSalam hormat,\nElga Alfareza, S.Kom.\nIT Operations & AI Specialist`
+        : `Halo ${name.trim()},\n\nTerima kasih telah menghubungi saya melalui portofolio. Pesan Anda mengenai "${scopeLabel}" telah saya terima di Gmail saya. Saya akan segera menghubungi Anda kembali.\n\nSalam hormat,\nElga Alfareza, S.Kom.\nIT Operations & AI Specialist`,
     }
 
     const response = await fetch(`https://formsubmit.co/ajax/${DESTINATION_EMAIL}`, {

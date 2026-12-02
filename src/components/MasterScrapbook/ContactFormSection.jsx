@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { attachDeferredFormValidation } from '@/utils/deferredFormValidation'
+import { buildEmailLinks } from '@/utils/emailCompose'
+import EmailFallbackAlert from './EmailFallbackAlert'
 import {
   WHATSAPP_URL,
   EMAIL_ADDRESS,
@@ -425,35 +427,22 @@ export default function ContactFormSection({ lang, copy, onRequestDocuments }) {
                   </div>
                 )}
 
-                {status === 'activation' && (
-                  <div role="status" className="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs space-y-1">
-                    <p className="font-bold">Konfirmasi Aktivasi Form (1x)</p>
-                    <p>{feedbackMsg}</p>
-                  </div>
-                )}
-
-                {status === 'error' && (
-                  <div role="alert" className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs space-y-2">
-                    <p className="font-bold">{lang === 'id' ? 'Pengiriman Terkendala' : 'Delivery Issue'}</p>
-                    <p>{feedbackMsg}</p>
-                    <div className="flex flex-wrap gap-2">
-                      <a
-                        href={`mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(`Kontak Portofolio: ${form.name || 'Pengunjung'}`)}&body=${encodeURIComponent(form.message || '')}`}
-                        className="inline-flex items-center gap-1.5 bg-white text-slate-900 border border-red-300 px-3 py-1.5 rounded-lg font-bold"
-                      >
-                        Kirim via Aplikasi Email
-                      </a>
-                      <a
-                        href={`${WHATSAPP_URL}?text=${encodeURIComponent(`Halo Elga, saya ${form.name || ''}. ${form.message || ''}`)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-bold"
-                      >
-                        Lanjut via WhatsApp
-                      </a>
-                    </div>
-                  </div>
-                )}
+                {status === 'error' && (() => {
+                  const { gmailComposeUrl, mailtoUrl } = buildEmailLinks({
+                    recipient: EMAIL_ADDRESS,
+                    subject: `[Portofolio Elga] Pesan dari ${form.name || 'Pengunjung'}`,
+                    body: `Halo Elga,\n\nNama: ${form.name || '-'}\nEmail Balasan: ${form.email || '-'}\n\n${form.message || ''}`,
+                  })
+                  return (
+                    <EmailFallbackAlert
+                      lang={lang}
+                      feedbackMsg={feedbackMsg}
+                      gmailComposeUrl={gmailComposeUrl}
+                      mailtoUrl={mailtoUrl}
+                      whatsappUrl={`${WHATSAPP_URL}?text=${encodeURIComponent(`Halo Elga, saya ${form.name || ''}. ${form.message || ''}`)}`}
+                    />
+                  )
+                })()}
               </form>
             </div>
           </div>

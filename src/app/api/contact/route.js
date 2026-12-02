@@ -1,4 +1,8 @@
 import { NextResponse } from 'next/server'
+import nodemailer from 'nodemailer'
+import { buildEmailLinks, CONTACT_DESTINATION_EMAIL } from '@/utils/emailCompose'
+
+export const runtime = 'nodejs'
 
 const SCOPE_LABELS = {
   operations: 'Full-Time IT Operations, Full Stack & AI Specialist',
@@ -11,125 +15,287 @@ const SCOPE_LABELS = {
   other: 'General Inquiries / Professional Collaboration',
 }
 
-const DESTINATION_EMAIL = 'elgaalfarezabumigora@gmail.com'
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+function formatMailPayload({ name, email, organization, scopeLabel, isDocRequest, docsListText, message }) {
+  const subject = isDocRequest
+    ? `[Permintaan Dokumen Privat] ${name}${organization ? ` (${organization})` : ''}`
+    : `[Portofolio Elga] Pesan Baru dari ${name} (${scopeLabel})`
+
+  const textLines = [
+    isDocRequest ? 'PERMINTAAN AKSES DOKUMEN PRIVAT' : 'PESAN BARU DARI PORTOFOLIO',
+    '========================================',
+    `Nama Pengirim  : ${name}`,
+    `Email Balasan  : ${email}`,
+    ...(organization ? [`Instansi/Perusahaan : ${organization}`] : []),
+    `Keperluan      : ${scopeLabel}`,
+    ...(docsListText ? [`Dokumen Diminta: ${docsListText}`] : []),
+    '',
+    'Pesan:',
+    message,
+  ]
+  const textBody = textLines.join('\n')
+
+  const htmlBody = `
+    <div style="font-family: Arial, Helvetica, sans-serif; color: #1e293b; max-width: 620px; margin: 0 auto; border: 1px solid #ddd6fe; border-radius: 12px; overflow: hidden;">
+      <div style="background: #5b2c91; color: #ffffff; padding: 16px 20px;">
+        <h2 style="margin: 0; font-size: 16px;">${escapeHtml(
+          isDocRequest ? 'Permintaan Akses Dokumen Privat' : 'Pesan Baru dari Portofolio Web'
+        )}</h2>
+        <p style="margin: 4px 0 0; font-size: 12px; color: #e9d5ff;">my-portofolio-blond-gamma.vercel.app</p>
+      </div>
+      <div style="padding: 18px 20px; background: #ffffff; font-size: 13px; line-height: 1.6;">
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px;">
+          <tr>
+            <td style="padding: 6px 0; color: #64748b; width: 150px;"><strong>Nama</strong></td>
+            <td style="padding: 6px 0;">${escapeHtml(name)}</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px 0; color: #64748b;"><strong>Email Balasan</strong></td>
+            <td style="padding: 6px 0;"><a href="mailto:${escapeHtml(email)}" style="color: #5b2c91;">${escapeHtml(email)}</a></td>
+          </tr>
+          ${
+            organization
+              ? `<tr><td style="padding: 6px 0; color: #64748b;"><strong>Instansi</strong></td><td style="padding: 6px 0;">${escapeHtml(organization)}</td></tr>`
+              : ''
+          }
+          <tr>
+            <td style="padding: 6px 0; color: #64748b;"><strong>Topik / Scope</strong></td>
+            <td style="padding: 6px 0;">${escapeHtml(scopeLabel)}</td>
+          </tr>
+          ${
+            docsListText
+              ? `<tr><td style="padding: 6px 0; color: #64748b; vertical-align: top;"><strong>Dokumen</strong></td><td style="padding: 6px 0; font-weight: 600; color: #5b2c91;">${escapeHtml(docsListText)}</td></tr>`
+              : ''
+          }
+        </table>
+        <div style="background: #faf7f2; border: 1px solid #e7e5e4; border-radius: 8px; padding: 12px 14px; white-space: pre-wrap;">${escapeHtml(message)}</div>
+      </div>
+    </div>
+  `.trim()
+
+  return { subject, textBody, htmlBody }
+}
+
+function sanitizeHeaderText(value) {
+  return String(value ?? '')
+    .replace(/[\r\n\t"]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 120)
+}
+
+async function sendViaGmailSmtp({ senderName, senderEmail, subject, textBody, htmlBody }) {
+  const gmailUser = (process.env.GMAIL_USER || CONTACT_DESTINATION_EMAIL).trim()
+  const gmailPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '')
+  if (!gmailPass) return null
+
+  const transporter = nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    auth: {
+      user: gmailUser,
+      pass: gmailPass,
+    },
+  })
+
+  const safeSenderName = sanitizeHeaderText(senderName) || 'Pengunjung Portofolio'
+
+  await transporter.sendMail({
+    from: {
+      name: `Portofolio Elga (${safeSenderName})`,
+      address: gmailUser,
+    },
+    to: CONTACT_DESTINATION_EMAIL,
+    replyTo: {
+      name: safeSenderName,
+      address: senderEmail,
+    },
+    subject: sanitizeHeaderText(subject),
+    text: textBody,
+    html: htmlBody,
+  })
+
+  return 'gmail-smtp'
+}
+
+async function sendViaResend({ senderEmail, subject, textBody, htmlBody }) {
+  const apiKey = process.env.RESEND_API_KEY?.trim()
+  if (!apiKey) return null
+
+  const fromAddr = (process.env.RESEND_FROM_EMAIL || 'Portofolio Elga <onboarding@resend.dev>').trim()
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: fromAddr,
+      to: [CONTACT_DESTINATION_EMAIL],
+      reply_to: senderEmail,
+      subject,
+      text: textBody,
+      html: htmlBody,
+    }),
+  })
+
+  if (!res.ok) {
+    const errText = await res.text()
+    throw new Error(`Resend HTTP ${res.status}: ${errText}`)
+  }
+
+  return 'resend'
+}
+
+async function sendViaWeb3Forms({ senderName, senderEmail, subject, textBody }) {
+  const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim()
+  if (!accessKey) return null
+
+  const res = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      access_key: accessKey,
+      name: senderName,
+      email: senderEmail,
+      subject,
+      message: textBody,
+      replyto: senderEmail,
+      from_name: 'Portofolio Elga Alfareza',
+    }),
+  })
+
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok || !data.success) {
+    throw new Error(`Web3Forms error: ${data.message || res.status}`)
+  }
+
+  return 'web3forms'
+}
 
 export async function POST(request) {
+  let body = {}
   try {
-    const body = await request.json()
-    const { name, email, scope, message, organization, requestedDocs } = body
-
-    // Validasi input
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { success: false, message: 'Nama, email, dan pesan wajib diisi.' },
-        { status: 400 }
-      )
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailRegex.test(email)) {
-      return NextResponse.json(
-        { success: false, message: 'Format alamat email tidak valid.' },
-        { status: 400 }
-      )
-    }
-
-    const scopeLabel = SCOPE_LABELS[scope] || scope || 'Umum'
-    const isDocRequest = scope === 'document_request'
-    const docsListText = Array.isArray(requestedDocs)
-      ? requestedDocs.filter(Boolean).join(', ')
-      : typeof requestedDocs === 'string'
-      ? requestedDocs.trim()
-      : ''
-
-    // Kirim payload ke FormSubmit endpoint untuk dikirimkan langsung ke Gmail Elga Alfareza
-    const payload = {
-      name: name.trim(),
-      email: email.trim(),
-      _replyto: email.trim(),
-      _subject: isDocRequest
-        ? `[Permintaan Dokumen Privat] ${name.trim()}${organization ? ` (${organization.trim()})` : ''}`
-        : `[Portofolio Elga] Pesan Baru dari ${name.trim()} (${scopeLabel})`,
-      _template: 'table',
-      _captcha: 'false',
-      'Bidang Kolaborasi (Scope)': scopeLabel,
-      'Nama Pengirim': name.trim(),
-      'Email Pengirim': email.trim(),
-      ...(organization ? { 'Instansi / Perusahaan': String(organization).trim() } : {}),
-      ...(docsListText ? { 'Dokumen yang Diminta': docsListText } : {}),
-      'Isi Pesan': message.trim(),
-      _autoresponse: isDocRequest
-        ? `Halo ${name.trim()},\n\nTerima kasih telah mengajukan permintaan akses dokumen privat (${docsListText || 'Ijazah / Petikan Nilai / Lampiran'}) melalui portofolio saya.\n\nPermintaan Anda telah saya terima dan akan segera saya tinjau. Jika disetujui, salinan dokumen resmi akan saya kirimkan langsung ke email Anda atau melalui WhatsApp (+62 852-3820-8849).\n\nSalam hormat,\nElga Alfareza, S.Kom.\nIT Operations & AI Specialist`
-        : `Halo ${name.trim()},\n\nTerima kasih telah menghubungi saya melalui portofolio. Pesan Anda mengenai "${scopeLabel}" telah saya terima di Gmail saya. Saya akan segera menghubungi Anda kembali.\n\nSalam hormat,\nElga Alfareza, S.Kom.\nIT Operations & AI Specialist`,
-    }
-
-    const response = await fetch(`https://formsubmit.co/ajax/${DESTINATION_EMAIL}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36',
-        Origin: 'https://my-portofolio-blond-gamma.vercel.app',
-        Referer: 'https://my-portofolio-blond-gamma.vercel.app/',
-      },
-      body: JSON.stringify(payload),
-    })
-
-    const text = await response.text()
-    let data = {}
-    try {
-      data = JSON.parse(text)
-    } catch {
-      data = { raw: text }
-    }
-
-    const responseMsg = (data && data.message) ? String(data.message) : (data.raw || '')
-
-    // Cek apakah form membutuhkan aktivasi 1x dari pemilik email
-    if (
-      responseMsg.toLowerCase().includes('needs activation') ||
-      responseMsg.toLowerCase().includes('activate form') ||
-      responseMsg.toLowerCase().includes('activation')
-    ) {
-      return NextResponse.json({
-        success: true,
-        needsActivation: true,
-        message:
-          'Pesan tercatat! Karena ini adalah pengiriman pertama kali, FormSubmit telah mengirimkan email aktivasi ke elgaalfarezabumigora@gmail.com. Silakan buka Gmail Anda (cek Inbox atau Spam) dan klik tombol "Activate Form" (hanya perlu 1x seumur hidup).',
-      })
-    }
-
-    if (data.success === 'true' || data.success === true || response.ok) {
-      return NextResponse.json({
-        success: true,
-        needsActivation: false,
-        message:
-          'Pesan berhasil terkirim langsung ke Gmail elgaalfarezabumigora@gmail.com! Saya akan segera merespons ke email Anda.',
-      })
-    }
-
-    // Jika FormSubmit mengembalikan pesan lain
+    body = await request.json()
+  } catch {
     return NextResponse.json(
-      {
-        success: false,
-        message:
-          data.message ||
-          'Terjadi kendala saat meneruskan ke Gmail. Silakan hubungi langsung via WhatsApp atau Email di bawah.',
-        debug: text,
-      },
-      { status: response.status || 500 }
+      { success: false, message: 'Format payload JSON tidak valid.' },
+      { status: 400 }
     )
+  }
+
+  const cleanName = String(body.name || '').trim()
+  const cleanEmail = String(body.email || '').trim()
+  const cleanOrg = String(body.organization || '').trim()
+  const cleanMessage = String(body.message || '').trim()
+  const cleanScope = String(body.scope || 'operations').trim()
+
+  if (!cleanName || cleanName.length < 2 || !cleanEmail || !cleanMessage || cleanMessage.length < 5) {
+    return NextResponse.json(
+      { success: false, message: 'Nama lengkap, email, dan pesan wajib diisi.' },
+      { status: 400 }
+    )
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  if (!emailRegex.test(cleanEmail)) {
+    return NextResponse.json(
+      { success: false, message: 'Format alamat email tidak valid.' },
+      { status: 400 }
+    )
+  }
+
+  const scopeLabel = SCOPE_LABELS[cleanScope] || cleanScope || 'Umum'
+  const isDocRequest = cleanScope === 'document_request'
+  const docsListText = Array.isArray(body.requestedDocs)
+    ? body.requestedDocs.filter(Boolean).join(', ')
+    : typeof body.requestedDocs === 'string'
+    ? body.requestedDocs.trim()
+    : ''
+
+  const { subject, textBody, htmlBody } = formatMailPayload({
+    name: cleanName,
+    email: cleanEmail,
+    organization: cleanOrg,
+    scopeLabel,
+    isDocRequest,
+    docsListText,
+    message: cleanMessage,
+  })
+
+  const { gmailComposeUrl, mailtoUrl } = buildEmailLinks({
+    recipient: CONTACT_DESTINATION_EMAIL,
+    subject,
+    body: textBody,
+  })
+
+  try {
+    const provider =
+      (await sendViaGmailSmtp({
+        senderName: cleanName,
+        senderEmail: cleanEmail,
+        subject,
+        textBody,
+        htmlBody,
+      })) ||
+      (await sendViaResend({
+        senderEmail: cleanEmail,
+        subject,
+        textBody,
+        htmlBody,
+      })) ||
+      (await sendViaWeb3Forms({
+        senderName: cleanName,
+        senderEmail: cleanEmail,
+        subject,
+        textBody,
+      }))
+
+    if (!provider) {
+      return NextResponse.json(
+        {
+          success: false,
+          code: 'EMAIL_SERVICE_UNCONFIGURED',
+          message:
+            'Kirim email otomatis dari server belum diaktifkan (GMAIL_APP_PASSWORD belum terpasang di server). Klik "Buka Gmail Web" atau "Aplikasi Email" di bawah agar langsung terkirim ke elgaalfarezabumigora@gmail.com.',
+          gmailComposeUrl,
+          mailtoUrl,
+        },
+        { status: 503 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      provider,
+      message: isDocRequest
+        ? `Permintaan dokumen berhasil dikirim ke Gmail ${CONTACT_DESTINATION_EMAIL}! Elga akan meninjau dan membalas ke ${cleanEmail}.`
+        : `Pesan berhasil dikirim langsung ke Gmail ${CONTACT_DESTINATION_EMAIL}! Elga akan segera membalas ke ${cleanEmail}.`,
+    })
   } catch (error) {
-    console.error('Error in /api/contact:', error)
+    console.error('Error in /api/contact:', error.message || error)
     return NextResponse.json(
       {
         success: false,
+        code: 'DELIVERY_FAILED',
         message:
-          'Terjadi kesalahan saat memproses formulir. Silakan hubungi langsung via WhatsApp atau tombol Email di bawah.',
-        errorDetail: error.message || String(error),
+          'Pengiriman otomatis server sedang mengalami kendala. Silakan kirim langsung via tombol Gmail Web, Aplikasi Email, atau WhatsApp di bawah.',
+        gmailComposeUrl,
+        mailtoUrl,
       },
-      { status: 500 }
+      { status: 502 }
     )
   }
 }

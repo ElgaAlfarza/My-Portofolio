@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { closeTopLayer } from '@/utils/topLayer'
 import { attachDeferredFormValidation } from '@/utils/deferredFormValidation'
+import { buildEmailLinks, CONTACT_DESTINATION_EMAIL } from '@/utils/emailCompose'
+import EmailFallbackAlert from './EmailFallbackAlert'
 import { WHATSAPP_URL, CV_PDF_URL, LOCKED_DOCUMENTS } from '@/data/portfolioData'
 
 /**
@@ -1010,8 +1012,9 @@ export function DocumentAccessModal({ isOpen, initialDocIds, contextNote, lang =
     message: '',
   })
   const [docError, setDocError] = useState('')
-  const [status, setStatus] = useState('idle') // idle | sending | success | activation | error
+  const [status, setStatus] = useState('idle') // idle | sending | success | error
   const [feedbackMsg, setFeedbackMsg] = useState('')
+  const [fallbackLinks, setFallbackLinks] = useState(null)
 
   useEffect(() => {
     if (!isOpen) return
@@ -1023,6 +1026,7 @@ export function DocumentAccessModal({ isOpen, initialDocIds, contextNote, lang =
     setDocError('')
     setStatus('idle')
     setFeedbackMsg('')
+    setFallbackLinks(null)
     if (contextNote) {
       setForm((prev) => ({
         ...prev,
@@ -1088,8 +1092,19 @@ export function DocumentAccessModal({ isOpen, initialDocIds, contextNote, lang =
         ? 'Mohon persetujuan unduh dokumen resmi untuk proses verifikasi rekrutmen.'
         : 'Requesting approval to receive the selected official credentials for hiring verification.')
 
+    const computedFallbackLinks = buildEmailLinks({
+      recipient: CONTACT_DESTINATION_EMAIL,
+      subject: `[Permintaan Dokumen Privat] ${form.name.trim()}${
+        form.organization.trim() ? ` (${form.organization.trim()})` : ''
+      }`,
+      body: `Halo Elga,\n\nNama: ${form.name.trim()}\nEmail Balasan: ${form.email.trim()}${
+        form.organization.trim() ? `\nInstansi: ${form.organization.trim()}` : ''
+      }\n\nDokumen yang diminta:\n- ${requestedLabels.join('\n- ')}\n\nCatatan: ${trimmedNote}`,
+    })
+
     setStatus('sending')
     setFeedbackMsg('')
+    setFallbackLinks(computedFallbackLinks)
 
     try {
       const res = await fetch('/api/contact', {
@@ -1107,29 +1122,35 @@ export function DocumentAccessModal({ isOpen, initialDocIds, contextNote, lang =
       const data = await res.json().catch(() => ({}))
 
       if (data.success) {
-        setStatus(data.needsActivation ? 'activation' : 'success')
+        setStatus('success')
         setFeedbackMsg(
           data.message ||
             (lang === 'id'
-              ? 'Permintaan akses berhasil dikirim ke Elga. Salinan dokumen yang disetujui akan dikirim langsung ke email Anda.'
-              : 'Access request delivered to Elga. Approved files will be sent directly to your email.')
+              ? 'Permintaan akses berhasil dikirim ke Gmail Elga. Salinan dokumen yang disetujui akan dikirim langsung ke email Anda.'
+              : 'Access request delivered to Elga’s Gmail. Approved files will be sent directly to your email.')
         )
         return
       }
 
+      if (data.gmailComposeUrl || data.mailtoUrl) {
+        setFallbackLinks({
+          gmailComposeUrl: data.gmailComposeUrl || computedFallbackLinks.gmailComposeUrl,
+          mailtoUrl: data.mailtoUrl || computedFallbackLinks.mailtoUrl,
+        })
+      }
       setStatus('error')
       setFeedbackMsg(
         data.message ||
           (lang === 'id'
-            ? 'Pengiriman via server terkendala. Silakan gunakan tombol WhatsApp di samping untuk meminta persetujuan langsung.'
-            : 'Email delivery encountered an issue. Please use the WhatsApp request button instead.')
+            ? 'Pengiriman via server terkendala. Gunakan tombol Kirim via Gmail Web, Aplikasi Email, atau WhatsApp di bawah.'
+            : 'Server email delivery encountered an issue. Please use Gmail Web, Email App, or WhatsApp below.')
       )
     } catch {
       setStatus('error')
       setFeedbackMsg(
         lang === 'id'
-          ? 'Koneksi jaringan terputus. Silakan kirim permintaan langsung via WhatsApp.'
-          : 'Network error occurred. Please send your request directly via WhatsApp.'
+          ? 'Koneksi jaringan terputus. Silakan kirim langsung via Gmail Web, Aplikasi Email, atau WhatsApp di bawah.'
+          : 'Network error occurred. Please send directly via Gmail Web, Email App, or WhatsApp below.'
       )
     }
   }
@@ -1397,18 +1418,15 @@ export function DocumentAccessModal({ isOpen, initialDocIds, contextNote, lang =
             </div>
           )}
 
-          {status === 'activation' && (
-            <div role="status" className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs space-y-1">
-              <p className="font-bold">Konfirmasi Aktivasi Form (1x)</p>
-              <p>{feedbackMsg}</p>
-            </div>
-          )}
-
           {status === 'error' && (
-            <div role="alert" className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs space-y-1">
-              <p className="font-bold">{lang === 'id' ? 'Pengiriman Terkendala' : 'Delivery Issue'}</p>
-              <p>{feedbackMsg}</p>
-            </div>
+            <EmailFallbackAlert
+              lang={lang}
+              feedbackMsg={feedbackMsg}
+              gmailComposeUrl={fallbackLinks?.gmailComposeUrl}
+              mailtoUrl={fallbackLinks?.mailtoUrl}
+              whatsappUrl={buildWhatsAppRequestUrl()}
+              compact
+            />
           )}
         </form>
         </div>

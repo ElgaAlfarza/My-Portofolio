@@ -350,18 +350,48 @@ export function GalleryLightboxModal({ photos, activeIdx, setActiveIdx, onClose 
 }
 
 /* ─────────────────────────────────────────────────────────────
-   4. Certificate Credential & Approval Modal
+   4. Certificate Visual Lightbox, Syllabus & Approval Modal
 ───────────────────────────────────────────────────────────── */
 export function CertificateModal({ cert, onClose, onRequestDocuments }) {
+  const [pageIdx, setPageIdx] = useState(0)
+
+  useEffect(() => {
+    setPageIdx(0)
+  }, [cert?.id])
+
+  const pages = cert?.pages?.length
+    ? cert.pages
+    : cert?.previewImage
+    ? [{ label: 'Sertifikat Resmi', url: cert.previewImage, width: cert.imageWidth || 1200, height: cert.imageHeight || 849 }]
+    : []
+
+  useEffect(() => {
+    if (!cert || pages.length <= 1) return undefined
+    const total = pages.length
+    const onKeyDown = (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        setPageIdx((prev) => (prev - 1 + total) % total)
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        setPageIdx((prev) => (prev + 1) % total)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [cert, pages.length])
+
+  const currentPage = pages[pageIdx] || pages[0] || null
+
   return (
-    <NativeDialog isOpen={Boolean(cert)} onRequestClose={onClose} labelledBy="cert-modal-title" maxWidthClass="max-w-2xl">
+    <NativeDialog isOpen={Boolean(cert)} onRequestClose={onClose} labelledBy="cert-modal-title" maxWidthClass="max-w-4xl">
       {cert && (
         <div className="relative w-full bg-[#FAF7F2] text-stone-900 rounded-2xl p-5 sm:p-7 shadow-2xl border-2 border-stone-300 max-h-[92dvh] overflow-y-auto">
           <button
             type="button"
             onClick={onClose}
             autoFocus
-            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-800 flex items-center justify-center font-bold text-sm transition-colors cursor-pointer z-10"
+            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-800 flex items-center justify-center font-bold text-sm transition-colors cursor-pointer z-20"
             aria-label="Tutup modal sertifikat"
           >
             ✕
@@ -375,14 +405,96 @@ export function CertificateModal({ cert, onClose, onRequestDocuments }) {
             <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-100 text-purple-900 border border-purple-200">
               {cert.category}
             </span>
+            {cert.isNew && (
+              <span className="text-xs font-mono font-extrabold px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 border border-amber-300">
+                BARU • DES 2026
+              </span>
+            )}
           </div>
 
-          <h1 id="cert-modal-title" className="text-xl sm:text-2xl font-display font-black text-slate-900">
+          <h1 id="cert-modal-title" className="text-xl sm:text-2xl font-display font-black text-slate-900 pr-8">
             {cert.title}
           </h1>
           <p className="text-xs sm:text-sm text-purple-900 font-semibold mt-0.5">
             {cert.providerName} • {cert.duration} • {cert.issuedDate}
           </p>
+
+          {currentPage && (
+            <div className="mt-4 space-y-2.5">
+              {pages.length > 1 && (
+                <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Halaman sertifikat">
+                  {pages.map((p, idx) => (
+                    <button
+                      type="button"
+                      key={p.url}
+                      role="tab"
+                      aria-selected={pageIdx === idx}
+                      onClick={() => setPageIdx(idx)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
+                        pageIdx === idx
+                          ? 'bg-purple-800 text-white shadow-sm'
+                          : 'bg-white text-slate-700 hover:bg-purple-50 border border-stone-200'
+                      }`}
+                    >
+                      <i className={idx === 0 ? 'fa-solid fa-certificate' : 'fa-solid fa-list-check'} aria-hidden="true" />
+                      <span>{p.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="relative rounded-2xl overflow-clip bg-stone-900/5 border-2 border-stone-300 shadow-lg flex items-center justify-center p-2 sm:p-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={currentPage.url}
+                  alt={`${cert.title} — ${currentPage.label}`}
+                  width={currentPage.width || 1200}
+                  height={currentPage.height || 849}
+                  className="w-full h-auto max-h-[58vh] object-contain rounded-lg shadow-sm bg-white"
+                />
+
+                {pages.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setPageIdx((pageIdx - 1 + pages.length) % pages.length)}
+                      aria-label="Halaman sertifikat sebelumnya"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 hover:bg-black/90 text-white flex items-center justify-center text-sm cursor-pointer transition"
+                    >
+                      ◀
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPageIdx((pageIdx + 1) % pages.length)}
+                      aria-label="Halaman sertifikat berikutnya"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 hover:bg-black/90 text-white flex items-center justify-center text-sm cursor-pointer transition"
+                    >
+                      ▶
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+
+          {cert.syllabus && cert.syllabus.length > 0 && (
+            <div className="mt-4 p-4 rounded-xl bg-white border border-stone-200">
+              <p className="text-xs font-bold text-slate-900 mb-2 flex items-center gap-1.5">
+                <i className="fa-solid fa-book-open text-purple-700" aria-hidden="true" />
+                <span>Materi / Kurikulum Pelatihan:</span>
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {cert.syllabus.map((topic) => (
+                  <span
+                    key={topic}
+                    className="text-[11px] font-semibold bg-purple-50 text-purple-950 border border-purple-200 px-2.5 py-1 rounded-lg"
+                  >
+                    {topic}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="mt-4 p-4 rounded-xl bg-white border border-stone-200 space-y-3 text-xs">
             <div>
@@ -417,10 +529,12 @@ export function CertificateModal({ cert, onClose, onRequestDocuments }) {
               </div>
               <div className="text-xs text-slate-700 leading-relaxed">
                 <p className="font-bold text-purple-950 text-sm">
-                  Lampiran PDF Sertifikat Dijaga Secara Privat
+                  Butuh File PDF Asli Resolusi Penuh?
                 </p>
                 <p className="mt-1">
-                  Untuk melindungi data pribadi pada berkas asli (alamat lengkap, kode QR verifikasi BSrE/Kemnaker, atau nomor identitas), file PDF sertifikat tidak dipublikasikan langsung di situs. Rekruter/HRD dapat mengajukan salinan resmi melalui persetujuan Elga.
+                  {cert.addressRedacted
+                    ? 'Pratinjau di atas menampilkan sertifikat asli dengan alamat rumah disamarkan demi privasi. Rekruter/HRD dapat mengajukan salinan PDF resmi utuh melalui persetujuan Elga.'
+                    : 'Pratinjau visual sertifikat dapat dilihat langsung di atas. Apabila HRD/Rekruter memerlukan berkas PDF bertanda tangan elektronik asli untuk verifikasi berkas, silakan ajukan persetujuan Elga.'}
                 </p>
               </div>
             </div>
@@ -436,7 +550,7 @@ export function CertificateModal({ cert, onClose, onRequestDocuments }) {
                 className="inline-flex items-center gap-2 bg-[#5B2C91] hover:bg-[#4C2882] text-white font-bold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer shadow-sm"
               >
                 <i className="fa-solid fa-lock text-[11px]" aria-hidden="true" />
-                <span>Ajukan Salinan PDF via Persetujuan</span>
+                <span>Ajukan Salinan PDF Resmi via Persetujuan</span>
               </button>
             </div>
           </div>

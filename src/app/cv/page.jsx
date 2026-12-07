@@ -176,6 +176,7 @@ export default function OnlineCvPage() {
             Sertifikasi &amp; Keahlian Terverifikasi
           </h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-700 mb-3">
+            <li>• <strong>Data Scientist Supervisor - Nasional</strong> — Komdigi DTA (20 JP • 21211994840-2417)</li>
             <li>• <strong>Google AI Professional</strong> — Coursera x Google (7 Kursus • ID: LJSDQ0ASEAVR)</li>
             <li>• <strong>Fundamental AI - DEX</strong> — Komdigi x Huawei (19 JP • 21212611840-549)</li>
             <li>• <strong>Pengenalan Dasar AI - DEX</strong> — Komdigi x Google (9 JP • 21212840840-303)</li>
@@ -183,12 +184,13 @@ export default function OnlineCvPage() {
             <li>• <strong>K3: Pengenalan HIRA &amp; JSA</strong> — BPVP Belitung Kemnaker RI (10 JP • 26051847786E21)</li>
             <li>• <strong>TOEFL 102: ITP Listening Section</strong> — BPVP Bandung Barat (10 JP • 26070147DD8F8F)</li>
             <li>• <strong>Kampus Mengajar Angkatan 7</strong> — Kemendikbudristek RI (Feb–Jun 2024)</li>
-            <li>• <strong>AI Prompting &amp; Generative AI</strong> — Dicoding Indonesia (9c5a0f27-dc6c-481a-9140-c09d28014560)</li>
+            <li>• <strong>Copywriting AI Untuk Iklan Digital</strong> — Komdigi Micro Skill (2 JP • 2299829850-12595)</li>
           </ul>
           <div className="space-y-1 text-xs text-slate-700 pt-2 border-t border-slate-200">
+            <p><strong>Data Science &amp; AI:</strong> Data Screening, Analisis Objek Data, Strategi Perancangan &amp; Evaluasi Model (Komdigi DTA), Python (FastAPI, TensorFlow/CNN, OpenCV, Pandas, Scikit-Learn)</p>
+            <p><strong>Pengembangan Web:</strong> Next.js, React, TypeScript, JavaScript, Node.js, Git &amp; GitHub</p>
             <p><strong>Sistem &amp; Operasional:</strong> Manajemen server simbank, software &amp; hardware QC, troubleshooting perangkat, K3 (HIRA &amp; JSA), pengarsipan digital</p>
             <p><strong>Data &amp; Office:</strong> Microsoft Excel (rumus &amp; rekonsiliasi data — BPVP), Word, PowerPoint, Google Workspace, SQL / SQLite / IndexedDB</p>
-            <p><strong>Pengembangan &amp; AI:</strong> Next.js, React, TypeScript, JavaScript, Node.js, Python (FastAPI, TensorFlow/CNN, OpenCV, Scikit-Learn), Git &amp; GitHub</p>
             <p><strong>Multimedia Kreatif:</strong> Adobe Photoshop (desain aset &amp; retouching), Video Editing (Premiere / CapCut / Remotion)</p>
           </div>
         </section>

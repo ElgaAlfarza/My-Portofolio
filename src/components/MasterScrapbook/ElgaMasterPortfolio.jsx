@@ -383,7 +383,7 @@ export default function ElgaMasterPortfolio() {
 
                 <div className="relative bg-white/95 p-4 rounded-xl border border-purple-200 shadow-paper rotate-1 hover:rotate-0 transition-transform text-center group">
                   <div className="washi-tape-purple absolute -top-2.5 left-1/2 -translate-x-1/2 w-16 h-3.5 -rotate-1" />
-                  <span className="font-display font-black text-3xl sm:text-4xl text-purple-900 group-hover:scale-105 transition-transform inline-block">8+</span>
+                  <span className="font-display font-black text-3xl sm:text-4xl text-purple-900 group-hover:scale-105 transition-transform inline-block">9+</span>
                   <span className="text-indigo-600 text-xs font-bold block">VERIFIED</span>
                   <p className="text-slate-800 text-xs font-bold mt-1">Sertifikasi Profesional</p>
                   <p className="text-[11px] text-slate-500">Google AI, Komdigi, Kemnaker</p>
@@ -499,11 +499,11 @@ export default function ElgaMasterPortfolio() {
                   <p className="text-slate-600 text-xs sm:text-sm">
                     Berpengalaman profesional dalam <strong>operasional server simbank skala live</strong>,{' '}
                     <strong>Quality Control (QC) perangkat lunak &amp; keras</strong>, serta pengembangan model{' '}
-                    <strong>Deep Learning CNN</strong> untuk pengenalan aksara budaya yang terpublikasi di jurnal ilmiah terakreditasi nasional SINTA 4.
+                    <strong>Data Science &amp; Deep Learning CNN</strong> untuk pengenalan aksara budaya yang terpublikasi di jurnal ilmiah terakreditasi nasional SINTA 4.
                   </p>
                   <p className="text-slate-600 text-xs sm:text-sm">
-                    Tersertifikasi resmi oleh <strong>Google AI</strong>, <strong>Komdigi</strong>, dan{' '}
-                    <strong>Kemnaker (BPVP)</strong>. Siap berkontribusi aktif dalam perancangan sistem web, produksi media kreatif, dan operasional teknologi modern.
+                    Tersertifikasi resmi oleh <strong>Komdigi (Data Scientist Supervisor)</strong>, <strong>Google AI</strong>, dan{' '}
+                    <strong>Kemnaker (BPVP)</strong>. Siap berkontribusi aktif dalam perancangan sistem web, analitik data &amp; AI, produksi media kreatif, dan operasional teknologi modern.
                   </p>
                 </div>
 
@@ -535,9 +535,9 @@ export default function ElgaMasterPortfolio() {
                     </div>
                     <div>
                       <h3 className="font-bold text-slate-900 text-sm">Specialization</h3>
-                      <p className="text-xs text-purple-900 font-semibold">Full Stack, Multimedia &amp; AI</p>
+                      <p className="text-xs text-purple-900 font-semibold">Full Stack, Data Science &amp; AI</p>
                       <p className="text-[11px] text-slate-600">
-                        Full Stack Web, Adobe Photoshop, Video Editing, CNN Deep Learning, Simbank Server
+                        Full Stack Web, Data Science &amp; Modeling, Adobe Photoshop, Video Editing, CNN Deep Learning, Simbank Server
                       </p>
                     </div>
                   </div>
@@ -624,10 +624,39 @@ export default function ElgaMasterPortfolio() {
 
                 {/* Category 3 */}
                 <div className="bg-white p-3 rounded-2xl shadow-paper border border-purple-100">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-purple-900 mb-2 flex items-center gap-1.5">
-                    <i className="fa-solid fa-brain text-purple-600" aria-hidden="true" /> AI, Deep Learning &amp; Data
-                  </span>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-purple-900 flex items-center gap-1.5">
+                      <i className="fa-solid fa-brain text-purple-600" aria-hidden="true" /> AI, Data Science &amp; ML
+                    </span>
+                    <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-200">
+                      Komdigi DTA
+                    </span>
+                  </div>
                   <div className="grid grid-cols-4 gap-2 text-center">
+                    <div className="group flex flex-col items-center p-1.5 rounded-xl bg-slate-50 hover:bg-purple-50 transition border border-slate-100">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-b from-sky-500 to-blue-800 flex items-center justify-center text-white text-base shadow-icon3d transition transform group-hover:scale-105">
+                        <i className="fa-solid fa-magnifying-glass-chart" aria-hidden="true" />
+                      </div>
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-slate-800 mt-1">Data Science</span>
+                    </div>
+                    <div className="group flex flex-col items-center p-1.5 rounded-xl bg-slate-50 hover:bg-purple-50 transition border border-slate-100">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-b from-emerald-500 to-teal-800 flex items-center justify-center text-white text-base shadow-icon3d transition transform group-hover:scale-105">
+                        <i className="fa-solid fa-filter" aria-hidden="true" />
+                      </div>
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-slate-800 mt-1">Screening</span>
+                    </div>
+                    <div className="group flex flex-col items-center p-1.5 rounded-xl bg-slate-50 hover:bg-purple-50 transition border border-slate-100">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-b from-violet-600 to-indigo-900 flex items-center justify-center text-white text-base shadow-icon3d transition transform group-hover:scale-105">
+                        <i className="fa-solid fa-diagram-project" aria-hidden="true" />
+                      </div>
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-slate-800 mt-1">Model Design</span>
+                    </div>
+                    <div className="group flex flex-col items-center p-1.5 rounded-xl bg-slate-50 hover:bg-purple-50 transition border border-slate-100">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-b from-amber-500 to-orange-700 flex items-center justify-center text-white text-base shadow-icon3d transition transform group-hover:scale-105">
+                        <i className="fa-solid fa-chart-column" aria-hidden="true" />
+                      </div>
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-slate-800 mt-1">Model Eval</span>
+                    </div>
                     <div className="group flex flex-col items-center p-1.5 rounded-xl bg-slate-50 hover:bg-purple-50 transition border border-slate-100">
                       <div className="w-10 h-10 rounded-xl bg-gradient-to-b from-orange-500 to-amber-700 flex items-center justify-center text-white text-base shadow-icon3d transition transform group-hover:scale-105">
                         <i className="fa-solid fa-microchip" aria-hidden="true" />
@@ -689,6 +718,9 @@ export default function ElgaMasterPortfolio() {
                 </div>
 
                 <div className="bg-purple-50/70 p-3 rounded-2xl border border-purple-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-slate-800 flex items-center gap-1.5">
+                    <i className="fa-solid fa-magnifying-glass-chart text-sky-600" aria-hidden="true" /> Pandas &amp; Scikit-Learn
+                  </span>
                   <span className="font-semibold text-slate-800 flex items-center gap-1.5">
                     <i className="fa-solid fa-table-cells text-emerald-600" aria-hidden="true" /> Excel (BPVP)
                   </span>
@@ -1379,7 +1411,7 @@ export default function ElgaMasterPortfolio() {
         </div>
 
         {/* ═════════════════════════════════════════════════════════════
-           CERTIFICATIONS SECTION (Interactive PDF Preview + IDs)
+           CERTIFICATIONS SECTION (Visual Certificate Gallery + IDs)
         ═════════════════════════════════════════════════════════════ */}
         <section className="py-16 bg-[#EFECE4] outline-none" id="certifications" tabIndex={-1}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1388,27 +1420,63 @@ export default function ElgaMasterPortfolio() {
                 <span className="font-handwritten text-purple-700 text-2xl font-bold">Verified Credentials</span>
                 <h2 className="text-3xl font-display font-extrabold text-slate-900">{copy.certHeading}</h2>
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-md">{copy.certSub}</p>
+              <p className="text-xs sm:text-sm text-slate-600 max-w-lg">{copy.certSub}</p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {CERTIFICATES_DATA.map((cert) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {CERTIFICATES_DATA.map((cert, idx) => (
                 <button
                   type="button"
                   key={cert.id}
                   onClick={() => setSelectedCert(cert)}
-                  aria-label={`Tinjau sertifikat ${cert.title} dari ${cert.providerName}`}
-                  className="group bg-white p-5 rounded-2xl shadow-paper border border-purple-100 hover:border-purple-400 hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between cursor-pointer text-left"
+                  aria-label={`Lihat gambar sertifikat ${cert.title} dari ${cert.providerName}`}
+                  className="group relative bg-white p-4 sm:p-5 rounded-2xl shadow-paper border border-purple-100 hover:border-purple-400 hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between cursor-pointer text-left"
                 >
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-xl ${cert.iconBg} flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform shadow-sm`}>
+                  <div
+                    className={`${idx % 2 === 0 ? 'washi-tape-tan' : 'washi-tape-purple'} absolute -top-2.5 left-8 w-20 h-4 ${
+                      idx % 2 === 0 ? '-rotate-2' : 'rotate-2'
+                    } z-10 opacity-85`}
+                  />
+
+                  <div className="min-w-0">
+                    {cert.previewImage && (
+                      <div className="relative w-full aspect-[4/3] rounded-xl overflow-clip bg-gradient-to-br from-stone-100 via-white to-purple-50/40 border border-stone-200 group-hover:border-purple-300 p-2 mb-3.5 flex items-center justify-center">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={cert.previewImage}
+                          alt={`Sertifikat ${cert.title} dari ${cert.providerName}`}
+                          width={cert.imageWidth || 1200}
+                          height={cert.imageHeight || 849}
+                          loading="lazy"
+                          className="w-full h-full object-contain drop-shadow-sm group-hover:scale-[1.03] transition-transform duration-300"
+                        />
+
+                        {cert.isNew && (
+                          <span className="absolute top-2 left-2 bg-amber-400 text-slate-950 font-mono text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-sm border border-amber-300">
+                            {lang === 'id' ? 'BARU • DES 2026' : 'NEW • DEC 2026'}
+                          </span>
+                        )}
+
+                        {cert.pages?.length > 1 && (
+                          <span className="absolute top-2 right-2 bg-slate-900/75 text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded-md backdrop-blur-sm">
+                            {cert.pages.length} {lang === 'id' ? 'Hal.' : 'Pages'}
+                          </span>
+                        )}
+
+                        <span className="absolute bottom-2 right-2 bg-purple-900/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity flex items-center gap-1 shadow-sm">
+                          <i className="fa-solid fa-magnifying-glass-plus" aria-hidden="true" />
+                          <span>{lang === 'id' ? 'Perbesar' : 'Zoom'}</span>
+                        </span>
+                      </div>
+                    )}
+
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className={`w-9 h-9 rounded-xl ${cert.iconBg} flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform shadow-sm`}>
                         <i className={cert.icon} aria-hidden="true" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-bold text-slate-900 text-sm leading-tight group-hover:text-purple-800 transition-colors flex items-center gap-1.5">
+                        <h3 className="font-bold text-slate-900 text-sm leading-tight group-hover:text-purple-800 transition-colors flex items-center gap-1.5 min-w-0">
                           <span className="truncate">{cert.title}</span>
-                          <i className="fa-solid fa-eye text-[10px] text-purple-400 opacity-70 group-hover:opacity-100 group-hover:text-purple-700 transition-all shrink-0" aria-hidden="true" />
                         </h3>
                         <p className="text-[11px] text-slate-500 truncate mt-0.5">{cert.issuer}</p>
                       </div>
@@ -1417,16 +1485,18 @@ export default function ElgaMasterPortfolio() {
                     <div className="mt-3 pt-2.5 border-t border-slate-100 text-[10px] font-mono text-slate-500 truncate">
                       ID: <span className="text-slate-700 font-semibold">{cert.credentialId}</span>
                     </div>
-                    <p className="text-[10px] text-slate-500 mt-0.5">{cert.duration}</p>
+                    <p className="text-[10px] text-slate-500 mt-0.5">
+                      {cert.duration} • {cert.issuedDate}
+                    </p>
                   </div>
 
                   <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
                     <span className={`${cert.categoryColor} font-semibold truncate mr-2`}>
                       {cert.category}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 shrink-0 group-hover:bg-emerald-100 transition-colors">
-                      <i className={cert.url ? 'fa-solid fa-circle-check text-emerald-600' : 'fa-solid fa-shield-halved text-purple-600'} aria-hidden="true" />
-                      <span>{cert.url ? 'Verifikasi' : 'ID Resmi'}</span>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 shrink-0 group-hover:bg-emerald-100 transition-colors">
+                      <i className={cert.url ? 'fa-solid fa-circle-check text-emerald-600' : 'fa-solid fa-eye text-purple-700'} aria-hidden="true" />
+                      <span>{cert.url ? (lang === 'id' ? 'Verifikasi' : 'Verify') : (lang === 'id' ? 'Lihat Gambar' : 'View Image')}</span>
                     </span>
                   </div>
                 </button>
@@ -1442,13 +1512,13 @@ export default function ElgaMasterPortfolio() {
                   <div>
                     <h3 className="font-bold text-slate-900 text-sm sm:text-base">
                       {lang === 'id'
-                        ? 'Dokumen Publik (CV) vs. Berkas Kredensial Privat (Via Persetujuan)'
-                        : 'Public CV Download vs. Approval-Gated Private Credentials'}
+                        ? 'Pratinjau Sertifikat Publik vs. Berkas Resmi Utuh (Via Persetujuan)'
+                        : 'Public Certificate Previews vs. Approval-Gated Original PDFs'}
                     </h3>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed max-w-2xl">
                       {lang === 'id'
-                        ? 'Untuk menjaga privasi identitas (NIK, NIM, & alamat), hanya CV resmi yang bebas diunduh di portofolio. Ijazah S.Kom., Petikan Nilai (IPK 3.76), Surat Pengalaman Kerja, serta lampiran PDF sertifikat resmi hanya dikirim oleh Elga setelah persetujuan.'
-                        : 'To protect personal identity records (national ID, student ID, home address), only the official CV is publicly downloadable. Diploma, Academic Transcript (GPA 3.76), Work Letters, and signed certificate PDFs are shared directly by Elga upon approval.'}
+                        ? 'Gambar sertifikat resmi kini ditampilkan langsung (dengan penyamaran alamat rumah pada berkas BPVP). Hanya CV resmi yang bebas diunduh; Ijazah S.Kom., Petikan Nilai (IPK 3.76), Surat Pengalaman Kerja, serta file PDF sertifikat asli bertanda tangan elektronik lengkap tersedia atas persetujuan Elga.'
+                        : 'Verified certificate previews are displayed directly above (with residential street addresses masked on BPVP previews). Only the CV is publicly downloadable; Diploma, Academic Transcript (GPA 3.76), Work Letters, and full original PDFs are shared upon Elga’s approval.'}
                     </p>
                   </div>
                 </div>

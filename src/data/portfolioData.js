@@ -2,6 +2,7 @@ export const WHATSAPP_URL = 'https://wa.me/6285238208849'
 export const EMAIL_ADDRESS = 'elgaalfarezabumigora@gmail.com'
 export const LINKEDIN_URL = 'https://linkedin.com/in/elga-alfareza'
 export const GITHUB_URL = 'https://github.com/ElgaAlfarza'
+export const TIKTOK_URL = 'https://www.tiktok.com/@ur_bigboz'
 
 export const LOCKED_DOCUMENTS = [
   {
@@ -2956,14 +2957,17 @@ export const CREATIVE_CRAFT_ITEMS = [
   {
     id: 'craft-video-ai',
     tool: 'Premiere / CapCut / Remotion',
-    badge: 'Video Editing & Motion',
+    badge: 'Video Editing & 3D Story',
     badgeClass: 'bg-rose-100 text-rose-900 border-rose-300',
     iconClass: 'fa-solid fa-clapperboard',
     iconBg: 'from-rose-600 to-pink-800 border-rose-400/50 text-white',
-    title: 'Vertical Video 9:16 & Programmatic Motion',
-    descId: 'Editing video pendek dinamis untuk TikTok/Reels/Shorts dengan pacing hook 3 detik, sinkronisasi subtitle audio, motion graphics, hingga pipeline render otomatis 1080x1920 via Remotion & FFmpeg.',
-    descEn: 'Dynamic short-form video editing for TikTok/Reels/Shorts with 3-second hook pacing, audio-synced subtitles, motion graphics, and automated 1080x1920 rendering via Remotion & FFmpeg.',
-    proofTags: ['9:16 Full HD 60fps', '5-Scene Hook Pacing', 'Audio & Subtitle Sync'],
+    title: 'Animasi 3D, Sejarah & Short-Form Video',
+    descId: 'Produksi & editing video cerita animasi 3D Sejarah & Budaya Indonesia di TikTok @ur_bigboz (12.2K+ pengikut, 115.7K+ suka), pacing hook 3 detik, sinkronisasi voice-over & subtitle, serta render 9:16 via Remotion & FFmpeg.',
+    descEn: '3D animated storytelling & short-form video editing on TikTok @ur_bigboz (12.2K+ followers, 115.7K+ likes), covering Indonesian history & cultural series, 3-second hook pacing, VO/subtitle sync, and 9:16 pipelines.',
+    proofTags: ['@ur_bigboz (12.2K Followers)', '115.7K+ Total Likes', 'Up to 27.9K Views'],
+    externalUrl: 'https://www.tiktok.com/@ur_bigboz',
+    externalLabelId: 'Tonton Hasil Editing (@ur_bigboz)',
+    externalLabelEn: 'Watch Edits on TikTok (@ur_bigboz)',
     relatedProjectId: 'tiktok-copilot',
   },
   {

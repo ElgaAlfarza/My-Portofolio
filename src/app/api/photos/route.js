@@ -11,7 +11,8 @@ export async function GET() {
     const photos = files.map((file) => ({
       id: file.id,
       url: file.url,           // direct Cloudinary CDN URL (fast!)
-      alt: file.name.replace(/\.[^/.]+$/, ''),
+      alt: file.caption || file.name.replace(/\.[^/.]+$/, ''),
+      description: file.description || '',
       name: file.name,
       mimeType: file.mimeType,
       createdTime: file.createdTime,
@@ -20,8 +21,8 @@ export async function GET() {
     return NextResponse.json(photos, {
       status: 200,
       headers: {
-        // Cache on Vercel CDN for 5 minutes, stale-while-revalidate for 10 minutes
-        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+        // Revalidate quickly so cleaned/deleted Cloudinary items clear promptly
+        'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=60',
       },
     })
   } catch (error) {

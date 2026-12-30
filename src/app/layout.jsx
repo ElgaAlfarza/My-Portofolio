@@ -85,6 +85,7 @@ const PERSON_JSON_LD = {
   sameAs: [
     'https://linkedin.com/in/elga-alfareza',
     'https://github.com/ElgaAlfarza',
+    'https://www.tiktok.com/@ur_bigboz',
   ],
 }
 

@@ -95,15 +95,19 @@ export async function listImages() {
       const result = await cloudinary.api.resources({
         type: 'upload',
         prefix: FOLDER_NAME,
+        context: true,
         max_results: 100,
       })
 
       const cldImages = (result.resources || []).map((resource) => {
         const rawName = resource.public_id.split('/').pop()
+        const customCtx = resource.context?.custom || {}
         seenNames.add(rawName.toLowerCase())
         return {
           id: resource.public_id,
           name: rawName,
+          caption: customCtx.caption || customCtx.alt || '',
+          description: customCtx.description || '',
           mimeType: `image/${resource.format}`,
           thumbnailLink: resource.secure_url,
           createdTime: resource.created_at,

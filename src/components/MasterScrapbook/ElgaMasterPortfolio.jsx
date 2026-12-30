@@ -16,6 +16,7 @@ import {
   LINKEDIN_URL,
   GITHUB_URL,
   WHATSAPP_URL,
+  TIKTOK_URL,
   CV_PDF_URL,
   FAVORITE_BOOKS,
   PROJECTS_DATA,
@@ -68,11 +69,17 @@ export default function ElgaMasterPortfolio() {
         const staticNames = new Set(
           ACTIVITY_PHOTOS.map((p) => p.url.split('/').pop()?.toLowerCase())
         )
+        const rawFilenamePattern = /^(whatsapp[_ -]image|img[_ -]|screenshot|pxl_|dsc\d)/i
         const dynamic = items
           .filter((item) => {
             const name = (item.name || '').toLowerCase()
+            const title = (item.alt || '').trim()
+            const hasDescription = Boolean(item.description && item.description.trim())
             return (
               item.url &&
+              title &&
+              hasDescription &&
+              !rawFilenamePattern.test(title) &&
               !name.includes('mask') &&
               !name.includes('face') &&
               !name.includes('spiderman') &&
@@ -82,17 +89,16 @@ export default function ElgaMasterPortfolio() {
           .map((item, idx) => ({
             id: `dyn-${item.id || idx}`,
             url: item.url,
-            title: item.alt || `Dokumentasi Tambahan #${idx + 1}`,
+            title: item.alt,
             tag: 'UPLOADED',
             tagColor: 'bg-purple-700 text-white',
-            category: 'Galeri Terunggah (Admin)',
-            description:
-              'Dokumentasi kegiatan terbaru yang diunggah melalui panel admin portofolio.',
+            category: 'Dokumentasi Kegiatan',
+            description: item.description.trim(),
             rotation: idx % 2 === 0 ? '-rotate-1' : 'rotate-1',
             tape: idx % 2 === 0 ? 'washi-tape-tan' : 'washi-tape-purple',
             tapePosition: '-top-3 left-10 w-24 h-5 rotate-1',
           }))
-        if (dynamic.length > 0) setExtraPhotos(dynamic)
+        setExtraPhotos(dynamic)
       })
       .catch(() => {
         // Ignore abort / unconfigured storage gracefully
@@ -477,6 +483,12 @@ export default function ElgaMasterPortfolio() {
                     <i className="fa-brands fa-github text-purple-700 w-4 text-center" aria-hidden="true" />
                     <a className="text-purple-800 font-semibold hover:underline" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
                       github.com/ElgaAlfarza
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <i className="fa-brands fa-tiktok text-purple-700 w-4 text-center" aria-hidden="true" />
+                    <a className="text-purple-800 font-semibold hover:underline" href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">
+                      tiktok.com/@ur_bigboz (12.2K Followers)
                     </a>
                   </div>
                 </div>
@@ -1030,15 +1042,100 @@ export default function ElgaMasterPortfolio() {
                     {copy.creativeSub}
                   </p>
                 </div>
+                <div className="flex flex-wrap gap-2 shrink-0">
+                  <a
+                    href={TIKTOK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-slate-900 hover:bg-black text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-sm transition"
+                  >
+                    <i className="fa-brands fa-tiktok" aria-hidden="true" />
+                    <span>{lang === 'id' ? 'Lihat Karya Video (@ur_bigboz)' : 'Watch Video Edits (@ur_bigboz)'}</span>
+                  </a>
+                  <a
+                    href={`${WHATSAPP_URL}?text=${encodeURIComponent('Halo Elga, saya ingin mendiskusikan pembuatan video animasi / editing atau desain Photoshop.')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-purple-800 hover:bg-purple-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-sm transition"
+                  >
+                    <i className="fa-solid fa-film" aria-hidden="true" />
+                    <span>{lang === 'id' ? 'Jasa Animasi & Editing' : 'Book Animation / Editing'}</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Featured Live TikTok Creator Channel Showcase (@ur_bigboz) */}
+              <div className="mb-6 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white border border-purple-400/30 shadow-lg overflow-clip grid grid-cols-1 lg:grid-cols-12 items-center">
                 <a
-                  href={`${WHATSAPP_URL}?text=${encodeURIComponent('Halo Elga, saya ingin melihat portofolio video editing & desain Photoshop Anda.')}`}
+                  href={TIKTOK_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-purple-800 hover:bg-purple-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-sm transition shrink-0"
+                  aria-label="Kunjungi kanal TikTok hasil editing video @ur_bigboz"
+                  className="lg:col-span-7 block relative group overflow-clip bg-black aspect-[1024/522]"
                 >
-                  <i className="fa-solid fa-film" aria-hidden="true" />
-                  <span>{lang === 'id' ? 'Minta Showreel Video & PSD' : 'Request Video Reel & PSD'}</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/assets/tiktok-ur-bigboz-showcase.webp"
+                    alt="Tampilan kanal TikTok @ur_bigboz berisi karya video editing dan animasi 3D sejarah budaya Indonesia"
+                    width={1024}
+                    height={522}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                  />
+                  <span className="absolute bottom-2.5 right-2.5 bg-black/80 text-white text-[11px] font-bold px-3 py-1 rounded-full border border-white/20 flex items-center gap-1.5 shadow-md">
+                    <i className="fa-brands fa-tiktok text-rose-400" aria-hidden="true" />
+                    <span>@ur_bigboz ↗</span>
+                  </span>
                 </a>
+
+                <div className="lg:col-span-5 min-w-0 p-5 sm:p-6 space-y-3">
+                  <div className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold tracking-wider uppercase text-rose-300 bg-rose-950/60 border border-rose-400/30 px-2.5 py-1 rounded-full">
+                    <i className="fa-brands fa-tiktok" aria-hidden="true" />
+                    <span>{lang === 'id' ? 'Portofolio Video Editing Live' : 'Live Video Editing Showcase'}</span>
+                  </div>
+
+                  <div>
+                    <h4 className="font-display font-extrabold text-xl sm:text-2xl text-white">
+                      TikTok @ur_bigboz
+                    </h4>
+                    <p className="text-xs text-purple-200 font-semibold mt-0.5">
+                      {lang === 'id'
+                        ? 'Sejarah & Budaya Indonesia • Animasi 3D Nusantara'
+                        : 'Indonesian History & Culture • 3D Animation Reels'}
+                    </p>
+                  </div>
+
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    {lang === 'id'
+                      ? 'Seluruh hasil editing video, cerita animasi 3D sejarah daerah (Lombok & Sumbawa), visual storytelling, dan motion graphics dipublikasikan rutin melalui kanal TikTok @ur_bigboz.'
+                      : 'Published video edits, 3D animated regional folklore/history reels (Lombok & Sumbawa), visual storytelling, and motion graphics live on @ur_bigboz.'}
+                  </p>
+
+                  <div className="grid grid-cols-3 gap-2 text-center pt-1">
+                    <div className="bg-white/5 border border-white/10 rounded-xl py-2 px-1">
+                      <span className="font-display font-black text-base sm:text-lg text-white block leading-none">12.2K</span>
+                      <span className="text-[10px] text-slate-300">{lang === 'id' ? 'Pengikut' : 'Followers'}</span>
+                    </div>
+                    <div className="bg-white/5 border border-white/10 rounded-xl py-2 px-1">
+                      <span className="font-display font-black text-base sm:text-lg text-rose-300 block leading-none">115.7K</span>
+                      <span className="text-[10px] text-slate-300">{lang === 'id' ? 'Suka' : 'Likes'}</span>
+                    </div>
+                    <div className="bg-white/5 border border-white/10 rounded-xl py-2 px-1">
+                      <span className="font-display font-black text-base sm:text-lg text-amber-300 block leading-none">27.9K</span>
+                      <span className="text-[10px] text-slate-300">Peak Views</span>
+                    </div>
+                  </div>
+
+                  <a
+                    href={TIKTOK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-purple-50 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl shadow transition"
+                  >
+                    <i className="fa-brands fa-tiktok" aria-hidden="true" />
+                    <span>{lang === 'id' ? 'Buka & Tonton Semua Video di TikTok ↗' : 'Watch All Edits on TikTok ↗'}</span>
+                  </a>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -1079,16 +1176,29 @@ export default function ElgaMasterPortfolio() {
                         </div>
                       </div>
 
-                      {linked && (
-                        <button
-                          type="button"
-                          onClick={() => setSelectedProject(linked)}
-                          className="mt-4 pt-3 border-t border-stone-200 text-left text-xs font-bold text-purple-800 hover:text-purple-950 flex items-center justify-between cursor-pointer"
-                        >
-                          <span>Lihat Implementasi: {linked.title.split('—')[0]}</span>
-                          <i className="fa-solid fa-arrow-right text-[10px]" aria-hidden="true" />
-                        </button>
-                      )}
+                      <div className="mt-4 pt-3 border-t border-stone-200 space-y-2">
+                        {item.externalUrl && (
+                          <a
+                            href={item.externalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-bold text-rose-700 hover:text-rose-900 flex items-center justify-between"
+                          >
+                            <span>{lang === 'id' ? item.externalLabelId : item.externalLabelEn}</span>
+                            <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true" />
+                          </a>
+                        )}
+                        {linked && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProject(linked)}
+                            className="w-full text-left text-xs font-bold text-purple-800 hover:text-purple-950 flex items-center justify-between cursor-pointer"
+                          >
+                            <span>Lihat Implementasi: {linked.title.split('—')[0]}</span>
+                            <i className="fa-solid fa-arrow-right text-[10px]" aria-hidden="true" />
+                          </button>
+                        )}
+                      </div>
                     </div>
                   )
                 })}

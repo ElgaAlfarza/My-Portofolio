@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { CV_PDF_URL, EMAIL_ADDRESS, GITHUB_URL, LINKEDIN_URL, WHATSAPP_URL } from '@/data/portfolioData'
+import { CV_PDF_URL, EMAIL_ADDRESS, GITHUB_URL, LINKEDIN_URL, TIKTOK_URL, WHATSAPP_URL } from '@/data/portfolioData'
 
 export default function OnlineCvPage() {
   return (
@@ -206,7 +206,7 @@ export default function OnlineCvPage() {
             <p><strong>Pengembangan Web:</strong> Next.js, React, TypeScript, JavaScript, Node.js, Git &amp; GitHub</p>
             <p><strong>Sistem &amp; Operasional:</strong> Infrastruktur SIM Bank &amp; Cloud SIM (uCloudlink BMS), manajemen &amp; rotasi pool kartu SIM massal, software &amp; hardware QC, troubleshooting perangkat &amp; jaringan, K3 (HIRA &amp; JSA)</p>
             <p><strong>Data &amp; Office:</strong> Microsoft Excel (rumus &amp; rekonsiliasi data — BPVP), Word, PowerPoint, Google Workspace, SQL / SQLite / IndexedDB</p>
-            <p><strong>Multimedia Kreatif:</strong> Adobe Photoshop (desain aset &amp; retouching), Video Editing (Premiere / CapCut / Remotion)</p>
+            <p><strong>Multimedia Kreatif:</strong> Adobe Photoshop (desain aset &amp; retouching), Video Editing &amp; Animasi 3D (Premiere / CapCut / Remotion) — <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="text-blue-700 hover:underline font-semibold">tiktok.com/@ur_bigboz</a> (12.2K+ Followers)</p>
           </div>
         </section>
       </article>

@@ -136,7 +136,7 @@ export function StudioModal({ open, onClose, onRequestDocuments }) {
               </div>
               <div className="p-2.5 rounded-lg bg-white border border-stone-200">
                 <p className="font-bold text-stone-900">Pengalaman Kunci:</p>
-                <p>PT Rajawali (Simbank 99.9%), CV Sinar Mutiara Bali (QC), IPHI, Kampus Mengajar 7</p>
+                <p>PT Rajawali (SIM Bank &amp; uCloudlink BMS), CV Sinar Mutiara Bali (QC), IPHI, Kampus Mengajar 7</p>
               </div>
             </div>
 
@@ -294,7 +294,9 @@ export function GalleryLightboxModal({ photos, activeIdx, setActiveIdx, onClose 
             <img
               src={current.url}
               alt={current.title}
-              className="w-full h-auto max-h-[55vh] object-contain"
+              width={current.width || 720}
+              height={current.height || 1280}
+              className="w-auto max-w-full h-auto max-h-[55vh] object-contain"
             />
 
             <button
@@ -339,7 +341,14 @@ export function GalleryLightboxModal({ photos, activeIdx, setActiveIdx, onClose 
                 }`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.url} alt={p.title} className="w-full h-full object-cover" />
+                <img
+                  src={p.url}
+                  alt={p.title}
+                  width={p.width || 720}
+                  height={p.height || 1280}
+                  style={{ objectPosition: p.objectPosition || '50% 35%' }}
+                  className="w-full h-full object-cover"
+                />
               </button>
             ))}
           </div>

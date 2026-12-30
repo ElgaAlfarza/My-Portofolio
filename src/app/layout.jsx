@@ -9,7 +9,7 @@ export const metadata = {
     template: '%s | Elga Alfareza, S.Kom.',
   },
   description:
-    'Portofolio Resmi Elga Alfareza, S.Kom. — Lulusan S1 Ilmu Komputer Universitas Bumigora (IPK 3.76 Cum Laude). Full Stack Developer (Next.js, React, Python), Adobe Photoshop & Video Editor, AI/CNN Researcher (Jurnal SINTA 4), dan System Operator Server Simbank.',
+    'Portofolio Resmi Elga Alfareza, S.Kom. — Lulusan S1 Ilmu Komputer Universitas Bumigora (IPK 3.76 Cum Laude). Full Stack Developer (Next.js, React, Python), Adobe Photoshop & Video Editor, AI/CNN Researcher (Jurnal SINTA 4), dan System Operator SIM Bank (uCloudlink BMS).',
   keywords: [
     'Elga Alfareza',
     'Full Stack Developer',
@@ -19,7 +19,8 @@ export const metadata = {
     'SINTA 4',
     'Universitas Bumigora',
     'Photoshop Video Editor',
-    'Mataram NTB',
+    'Denpasar Bali',
+    'Sumbawa Besar NTB',
   ],
   authors: [{ name: 'Elga Alfareza, S.Kom.', url: SITE_URL }],
   creator: 'Elga Alfareza, S.Kom.',
@@ -73,9 +74,13 @@ const PERSON_JSON_LD = {
   },
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Mataram',
-    addressRegion: 'Nusa Tenggara Barat',
+    addressLocality: 'Denpasar',
+    addressRegion: 'Bali',
     addressCountry: 'ID',
+  },
+  homeLocation: {
+    '@type': 'Place',
+    name: 'Sumbawa Besar, Nusa Tenggara Barat, Indonesia',
   },
   sameAs: [
     'https://linkedin.com/in/elga-alfareza',

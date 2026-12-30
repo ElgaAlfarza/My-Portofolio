@@ -89,7 +89,7 @@ export const FAVORITE_BOOKS = [
     quote:
       'You do not rise to the level of your goals. You fall to the level of your systems. Perbaikan kecil 1% setiap hari menghasilkan peningkatan kualitas yang signifikan dalam jangka panjang.',
     personalImpact:
-      'Menjadi dasar kebiasaan kerja saya: keandalan server 99.9%, kode yang bersih, dan akurasi data inventori lahir dari SOP dan disiplin kecil yang dijalankan setiap hari.',
+      'Menjadi dasar kebiasaan kerja saya: keandalan operasional sistem, kode yang bersih, dan akurasi data inventori lahir dari SOP dan disiplin kecil yang dijalankan setiap hari.',
     coreTakeaways: [
       {
         label: 'Sistem di Atas Target',
@@ -514,7 +514,7 @@ export const PROJECTS_DATA = [
         { metric: 'Daily Loss Hard Ceiling', target: '-3.0R Terkunci SQLite', achieve: 'Proteksi atomik aktif dan tidak dapat di-reset restart' },
         { metric: 'Friksi Biaya Transaksi Terkuantisasi', target: '46% dari Target Profit', achieve: 'Transparansi spread 1.8 pip + slippage 0.5 pip pada target 5 pip' },
         { metric: 'Cakupan Unit Test Suite', target: '38/38 Passed 100%', achieve: 'Memvalidasi security, determinisme, kejujuran, dan risiko' },
-        { metric: 'Keandalan Fail-Closed Sinyal', target: '99.9% Uptime', achieve: 'News radar offline otomatis memblokir order demi proteksi modal' }
+        { metric: 'Keandalan Fail-Closed Sinyal', target: 'Proteksi Penuh', achieve: 'News radar offline otomatis memblokir order demi proteksi modal' }
       ]
     },
     workflow: {
@@ -2409,6 +2409,9 @@ export const ACTIVITY_PHOTOS = [
   {
     id: 'photo-01',
     url: '/assets/gallery/activity-01-wisuda.webp',
+    width: 962,
+    height: 1024,
+    objectPosition: '50% 50%',
     title: 'Wisuda S1 Ilmu Komputer 🎓',
     tag: 'CUM LAUDE 3.76',
     tagColor: 'bg-amber-400 text-slate-900',
@@ -2421,6 +2424,9 @@ export const ACTIVITY_PHOTOS = [
   {
     id: 'photo-02',
     url: '/assets/gallery/activity-02-puncak-nanggi.jpg',
+    width: 720,
+    height: 1280,
+    objectPosition: '50% 92%',
     title: 'Puncak Nanggi 2.050 MDPL ⛰️',
     tag: 'SEMBALUN LOMBOK',
     tagColor: 'bg-emerald-600 text-white',
@@ -2433,6 +2439,9 @@ export const ACTIVITY_PHOTOS = [
   {
     id: 'photo-03',
     url: '/assets/gallery/activity-03-bioskop.webp',
+    width: 960,
+    height: 1280,
+    objectPosition: '50% 50%',
     title: 'Santai Nonton Bioskop 🎬',
     tag: 'WEEKEND VIBES',
     tagColor: 'bg-indigo-600 text-white',
@@ -2445,6 +2454,9 @@ export const ACTIVITY_PHOTOS = [
   {
     id: 'photo-04',
     url: '/assets/gallery/activity-04-maraton.webp',
+    width: 864,
+    height: 1367,
+    objectPosition: '50% 28%',
     title: 'Lari Maraton & Fun Run 🏃‍♂️',
     tag: 'RUNNING 10K',
     tagColor: 'bg-amber-500 text-slate-950',
@@ -2457,6 +2469,9 @@ export const ACTIVITY_PHOTOS = [
   {
     id: 'photo-05',
     url: '/assets/gallery/activity-05-wisuda-sahabat.webp',
+    width: 720,
+    height: 1280,
+    objectPosition: '50% 92%',
     title: 'Wisuda Bareng Sahabat 🎓',
     tag: 'S.KOM SQUAD',
     tagColor: 'bg-purple-700 text-white',
@@ -2469,6 +2484,9 @@ export const ACTIVITY_PHOTOS = [
   {
     id: 'photo-06',
     url: '/assets/gallery/activity-06-kacamata-hitam.webp',
+    width: 720,
+    height: 1280,
+    objectPosition: '50% 98%',
     title: 'Photoshoot Kacamata Hitam 😎',
     tag: 'BESTIES',
     tagColor: 'bg-slate-800 text-white',
@@ -2481,6 +2499,9 @@ export const ACTIVITY_PHOTOS = [
   {
     id: 'photo-07',
     url: '/assets/gallery/activity-07-almamater-biru.webp',
+    width: 720,
+    height: 1280,
+    objectPosition: '50% 92%',
     title: 'Jas Almamater Biru 💙',
     tag: 'KAMPUS LIFE',
     tagColor: 'bg-blue-600 text-white',
@@ -2493,6 +2514,9 @@ export const ACTIVITY_PHOTOS = [
   {
     id: 'photo-08',
     url: '/assets/gallery/activity-08-seperjuangan.webp',
+    width: 720,
+    height: 1280,
+    objectPosition: '50% 85%',
     title: 'Potret Seperjuangan Kuliah 🤝',
     tag: 'ALMAMATER',
     tagColor: 'bg-indigo-700 text-white',
@@ -2501,6 +2525,102 @@ export const ACTIVITY_PHOTOS = [
     rotation: 'rotate-2',
     tape: 'washi-tape-purple',
     tapePosition: '-top-3 right-12 w-24 h-5 -rotate-1',
+  },
+  {
+    id: 'photo-09',
+    url: '/assets/gallery/activity-09-kampus-mengajar-langit-sore.webp',
+    width: 576,
+    height: 428,
+    frameAspect: 'aspect-[4/3]',
+    objectPosition: '50% 50%',
+    title: 'Langit Sore • KM 7 📚',
+    tag: 'PERPUSTAKAAN MATARAM',
+    tagColor: 'bg-rose-700 text-white',
+    category: 'SMPN 20 Mataram • Kampus Mengajar 7',
+    description: 'Sinergi tim Kampus Mengajar Angkatan 7 SMP Negeri 20 Mataram bersama Dinas Kearsipan dan Perpustakaan Kota Mataram dalam inovasi layanan literasi "Langit Sore".',
+    rotation: '-rotate-1',
+    tape: 'washi-tape-tan',
+    tapePosition: '-top-3 left-10 w-24 h-5 rotate-1',
+  },
+  {
+    id: 'photo-10',
+    url: '/assets/gallery/activity-10-kampus-mengajar-tim.webp',
+    width: 576,
+    height: 1024,
+    objectPosition: '50% 80%',
+    title: 'Tim Kampus Mengajar 7 🏫',
+    tag: 'SMPN 20 MATARAM',
+    tagColor: 'bg-red-800 text-white',
+    category: 'Pengabdian Pendidikan (2024)',
+    description: 'Foto tim mahasiswa Kampus Mengajar Angkatan 7 di halaman SMP Negeri 20 Mataram selama mendampingi program literasi, numerasi, AKM Kelas, dan digitalisasi sekolah.',
+    rotation: 'rotate-2',
+    tape: 'washi-tape-purple',
+    tapePosition: '-top-3 right-8 w-24 h-5 -rotate-2',
+  },
+  {
+    id: 'photo-11',
+    url: '/assets/gallery/activity-11-festival-literasi.webp',
+    width: 576,
+    height: 428,
+    frameAspect: 'aspect-[4/3] lg:aspect-[16/10]',
+    wideDesktop: true,
+    objectPosition: '50% 58%',
+    title: 'Festival Literasi & Hardiknas 🎓',
+    tag: 'DEWAN GURU • SMPN 20',
+    tagColor: 'bg-blue-700 text-white',
+    category: 'SMPN 20 Mataram • Kampus Mengajar 7',
+    description: 'Kebersamaan bersama jajaran dewan guru SMP Negeri 20 Mataram pada peringatan Hari Pendidikan Nasional dan Festival Literasi Sekolah.',
+    rotation: '-rotate-1',
+    tape: 'washi-tape-tan',
+    tapePosition: '-top-3 left-12 w-28 h-5 rotate-1',
+  },
+  {
+    id: 'photo-12',
+    url: '/assets/gallery/activity-12-unram-run-start.webp',
+    width: 1024,
+    height: 682,
+    frameAspect: 'aspect-[3/2]',
+    objectPosition: '50% 45%',
+    title: 'Lomba Maraton UNRAM Run 🏃‍♂️',
+    tag: 'BIB 012 • UNRAM',
+    tagColor: 'bg-amber-500 text-slate-950',
+    category: 'Lomba Lari • Universitas Mataram',
+    description: 'Persiapan di garis start kejuaraan lari maraton Universitas Mataram (UNRAM Run 2024) bersama para pelari dengan nomor dada 012.',
+    rotation: 'rotate-1',
+    tape: 'washi-tape-purple',
+    tapePosition: '-top-3 right-10 w-24 h-5 rotate-2',
+  },
+  {
+    id: 'photo-13',
+    url: '/assets/gallery/activity-13-unram-run-2024.webp',
+    width: 1024,
+    height: 682,
+    frameAspect: 'aspect-[3/2] lg:aspect-[16/10]',
+    wideDesktop: true,
+    objectPosition: '50% 42%',
+    title: 'UNRAM Run 2024 Nasional 🏅',
+    tag: 'UNRAM RUN 2024',
+    tagColor: 'bg-indigo-700 text-white',
+    category: 'Kompetisi Lari Tingkat Nasional',
+    description: 'Suasana garis start lomba lari maraton tingkat nasional UNRAM Run 2024 yang diikuti ratusan peserta kompetitif dari berbagai daerah.',
+    rotation: '-rotate-1',
+    tape: 'washi-tape-tan',
+    tapePosition: '-top-3 left-12 w-28 h-5 -rotate-1',
+  },
+  {
+    id: 'photo-14',
+    url: '/assets/gallery/activity-14-djiwadji-terkini.webp',
+    width: 576,
+    height: 1024,
+    objectPosition: '50% 60%',
+    title: 'Aktivitas Terkini — Bali ✨',
+    tag: 'CURRENT • DENPASAR',
+    tagColor: 'bg-emerald-600 text-white',
+    category: 'Denpasar, Bali • Djiwadji Foundation',
+    description: 'Potret terkini saat ini di Denpasar, Bali bersama Djiwadji Foundation dalam aktivitas kerja dan kolaborasi sosial profesional.',
+    rotation: 'rotate-2',
+    tape: 'washi-tape-purple',
+    tapePosition: '-top-3 right-10 w-24 h-5 -rotate-1',
   },
 ]
 
@@ -2877,7 +2997,7 @@ export const UI_COPY = {
       { id: 'contact', label: 'Contact' },
     ],
     heroBio:
-      'Lulusan S1 Ilmu Komputer Universitas Bumigora (IPK 3.76 / 4.00 Cum Laude). Berfokus sebagai Full Stack Developer, perancangan visual dengan Adobe Photoshop, produksi Video Editing, operasional server simbank skala live, serta riset Computer Vision terakreditasi SINTA 4.',
+      'Lulusan S1 Ilmu Komputer Universitas Bumigora (IPK 3.76 / 4.00 Cum Laude). Berfokus sebagai Full Stack Developer, perancangan visual dengan Adobe Photoshop, produksi Video Editing, operasional infrastruktur SIM Bank & uCloudlink Cloud SIM BMS skala live, serta riset Computer Vision terakreditasi SINTA 4.',
     exploreCta: 'Explore My Work',
     contactCta: 'Hubungi Saya',
     cvCta: 'Unduh CV (PDF)',
@@ -2902,9 +3022,9 @@ export const UI_COPY = {
     researchSub:
       'Dedikasi riset terstruktur dalam implementasi Convolutional Neural Networks untuk preservasi digital manuskrip aksara tradisional Sasak dan komputasi cerdas.',
     gallerySub:
-      'Potret momen wisuda resmi, mendaki alam, olahraga lari, dan kebersamaan hangat bersama sahabat (terhubung juga dengan galeri dinamis admin):',
+      'Potret momen wisuda resmi, pengabdian Kampus Mengajar 7 di SMPN 20 Mataram, lomba maraton UNRAM Run, mendaki alam, hingga aktivitas terkini di Denpasar, Bali:',
     booksSub:
-      'Buku-buku yang membentuk etos kerja, ketangguhan mental operasional 99.9%, dan kepemilikan rekayasa sistem yang saya terapkan dalam setiap proyek teknologi:',
+      'Buku-buku yang membentuk etos kerja, ketangguhan mental operasional, dan kepemilikan rekayasa sistem yang saya terapkan dalam setiap proyek teknologi:',
     certHeading: 'Sertifikasi & Pelatihan Profesional',
     certSub:
       'Pratinjau langsung gambar sertifikat resmi yang telah diraih. Klik sertifikat mana saja untuk memperbesar tampilan, melihat halaman materi (2 JP–20 JP), atau verifikasi kredensial.',
@@ -2929,7 +3049,7 @@ export const UI_COPY = {
       { id: 'contact', label: 'Contact' },
     ],
     heroBio:
-      'Computer Science graduate from Universitas Bumigora (GPA 3.76 / 4.00 Cum Laude). Focused on Full Stack Web Development, visual design with Adobe Photoshop, Video Editing production, live Simbank server operations, and SINTA 4 accredited Computer Vision research.',
+      'Computer Science graduate from Universitas Bumigora (GPA 3.76 / 4.00 Cum Laude). Focused on Full Stack Web Development, visual design with Adobe Photoshop, Video Editing production, live SIM Bank & uCloudlink Cloud SIM BMS operations, and SINTA 4 accredited Computer Vision research.',
     exploreCta: 'Explore My Work',
     contactCta: 'Contact Me',
     cvCta: 'Download Resume (PDF)',
@@ -2954,9 +3074,9 @@ export const UI_COPY = {
     researchSub:
       'Structured research implementing Convolutional Neural Networks for digital preservation of traditional Sasak manuscripts and intelligent computing.',
     gallerySub:
-      'Snapshots from graduation, mountain hiking, marathon runs, and moments with peers (syncs with dynamic admin gallery uploads):',
+      'Snapshots from university graduation, Kampus Mengajar 7 school service, UNRAM Run marathons, mountain hiking, and recent moments in Denpasar, Bali:',
     booksSub:
-      'Books shaping my engineering discipline, 99.9% operational resilience, and full system ownership across every software project:',
+      'Books shaping my engineering discipline, operational resilience, and full system ownership across every software project:',
     certHeading: 'Professional Certifications & Training',
     certSub:
       'Direct visual previews of verified certificates. Click any certificate card to zoom in, inspect page-2 syllabus/competencies, or verify credential IDs.',

@@ -367,10 +367,10 @@ export default function ElgaMasterPortfolio() {
 
                 <div className="relative bg-white/95 p-4 rounded-xl border border-purple-200 shadow-paper rotate-1 hover:rotate-0 transition-transform text-center group">
                   <div className="washi-tape-purple absolute -top-2.5 left-1/2 -translate-x-1/2 w-16 h-3.5 -rotate-2" />
-                  <span className="font-display font-black text-3xl sm:text-4xl text-purple-900 group-hover:scale-105 transition-transform inline-block">99.9%</span>
-                  <span className="text-emerald-600 text-xs font-bold block">UPTIME</span>
-                  <p className="text-slate-800 text-xs font-bold mt-1">Server Simbank Ops</p>
-                  <p className="text-[11px] text-slate-500">CV Rajawali Live System</p>
+                  <span className="font-display font-black text-3xl sm:text-4xl text-purple-900 group-hover:scale-105 transition-transform inline-block">4 SLOT</span>
+                  <span className="text-emerald-600 text-xs font-bold block">~700 SIM / SLOT</span>
+                  <p className="text-slate-800 text-xs font-bold mt-1">SIM Bank &amp; Cloud SIM</p>
+                  <p className="text-[11px] text-slate-500">PT Rajawali • uCloudlink BMS</p>
                 </div>
 
                 <div className="relative bg-white/95 p-4 rounded-xl border border-purple-200 shadow-paper -rotate-1 hover:rotate-0 transition-transform text-center group">
@@ -447,9 +447,13 @@ export default function ElgaMasterPortfolio() {
 
                 {/* Contact Details Card */}
                 <div className="mt-6 w-full max-w-sm bg-purple-50/70 p-4 rounded-2xl border border-purple-200/80 text-xs space-y-2.5 text-slate-700">
-                  <div className="flex items-center gap-2.5">
-                    <i className="fa-solid fa-location-dot text-purple-700 w-4 text-center" aria-hidden="true" />
-                    <span>Mataram, Nusa Tenggara Barat, Indonesia</span>
+                  <div className="flex items-start gap-2.5">
+                    <i className="fa-solid fa-location-dot text-purple-700 w-4 text-center mt-0.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      {lang === 'id'
+                        ? 'Denpasar, Bali (Asal: Sumbawa Besar, NTB)'
+                        : 'Denpasar, Bali (Originally from Sumbawa Besar, NTB)'}
+                    </span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <i className="fa-solid fa-envelope text-purple-700 w-4 text-center" aria-hidden="true" />
@@ -492,12 +496,13 @@ export default function ElgaMasterPortfolio() {
                   <p>
                     Halo! Saya <strong>Elga Alfareza, S.Kom.</strong>, lulusan S1 Ilmu Komputer (
                     <span className="text-purple-800 font-bold">IPK 3.76 / 4.00 - Cum Laude</span>) dari{' '}
-                    <strong>Universitas Bumigora</strong>. Saya berfokus sebagai{' '}
+                    <strong>Universitas Bumigora</strong>, asli <strong>Sumbawa Besar, NTB</strong> yang saat ini berdomisili di{' '}
+                    <strong>Denpasar, Bali</strong>. Saya berfokus sebagai{' '}
                     <strong>Full Stack Developer</strong> yang merancang aplikasi web modern dari frontend hingga backend, serta memiliki keahlian kreatif pada{' '}
                     <strong>Adobe Photoshop</strong> dan <strong>Video Editing</strong>.
                   </p>
                   <p className="text-slate-600 text-xs sm:text-sm">
-                    Berpengalaman profesional dalam <strong>operasional server simbank skala live</strong>,{' '}
+                    Berpengalaman profesional dalam <strong>operasional SIM Bank &amp; Cloud SIM berbasis uCloudlink BMS skala live</strong> (pengelolaan 4 slot berkapasitas ±700 kartu SIM/slot dengan rotasi pengisian 2–3 slot per hari),{' '}
                     <strong>Quality Control (QC) perangkat lunak &amp; keras</strong>, serta pengembangan model{' '}
                     <strong>Data Science &amp; Deep Learning CNN</strong> untuk pengenalan aksara budaya yang terpublikasi di jurnal ilmiah terakreditasi nasional SINTA 4.
                   </p>
@@ -537,7 +542,7 @@ export default function ElgaMasterPortfolio() {
                       <h3 className="font-bold text-slate-900 text-sm">Specialization</h3>
                       <p className="text-xs text-purple-900 font-semibold">Full Stack, Data Science &amp; AI</p>
                       <p className="text-[11px] text-slate-600">
-                        Full Stack Web, Data Science &amp; Modeling, Adobe Photoshop, Video Editing, CNN Deep Learning, Simbank Server
+                        Full Stack Web, Data Science &amp; Modeling, SIM Bank (uCloudlink BMS), Adobe Photoshop, Video Editing, CNN Deep Learning
                       </p>
                     </div>
                   </div>
@@ -686,15 +691,20 @@ export default function ElgaMasterPortfolio() {
 
                 {/* Category 4 */}
                 <div className="bg-white p-3 rounded-2xl shadow-paper border border-purple-100">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-purple-900 mb-2 flex items-center gap-1.5">
-                    <i className="fa-solid fa-server text-purple-600" aria-hidden="true" /> Systems &amp; IT Operations
-                  </span>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-purple-900 flex items-center gap-1.5">
+                      <i className="fa-solid fa-server text-purple-600" aria-hidden="true" /> Systems &amp; IT Operations
+                    </span>
+                    <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200">
+                      uCloudlink BMS
+                    </span>
+                  </div>
                   <div className="grid grid-cols-4 gap-2 text-center">
                     <div className="group flex flex-col items-center p-1.5 rounded-xl bg-slate-50 hover:bg-purple-50 transition border border-slate-100">
                       <div className="w-10 h-10 rounded-xl bg-gradient-to-b from-violet-800 to-purple-950 flex items-center justify-center text-emerald-300 text-base shadow-icon3d transition transform group-hover:scale-105">
                         <i className="fa-solid fa-sim-card" aria-hidden="true" />
                       </div>
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-slate-800 mt-1">Simbank</span>
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-slate-800 mt-1">SIM Bank</span>
                     </div>
                     <div className="group flex flex-col items-center p-1.5 rounded-xl bg-slate-50 hover:bg-purple-50 transition border border-slate-100">
                       <div className="w-10 h-10 rounded-xl bg-gradient-to-b from-purple-900 to-slate-950 flex items-center justify-center text-fuchsia-300 text-base shadow-icon3d transition transform group-hover:scale-105">
@@ -774,18 +784,32 @@ export default function ElgaMasterPortfolio() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-              <div className="relative bg-white/5 border border-purple-500/30 hover:border-purple-400 p-5 rounded-2xl backdrop-blur-sm transition-transform hover:-translate-y-1 group">
-                <div className="w-12 h-12 rounded-xl bg-purple-600/40 text-purple-300 border border-purple-400/50 flex items-center justify-center text-xl shadow-lg mb-4 group-hover:bg-purple-600 group-hover:text-white transition">
-                  <i className="fa-solid fa-server" aria-hidden="true" />
+              <div className="relative bg-white/5 border border-purple-500/30 hover:border-purple-400 p-5 rounded-2xl backdrop-blur-sm transition-transform hover:-translate-y-1 group flex flex-col justify-between">
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-purple-600/40 text-purple-300 border border-purple-400/50 flex items-center justify-center text-xl shadow-lg mb-4 group-hover:bg-purple-600 group-hover:text-white transition">
+                    <i className="fa-solid fa-server" aria-hidden="true" />
+                  </div>
+                  <span className="text-xs font-mono font-bold text-emerald-300 bg-emerald-950/70 px-2.5 py-0.5 rounded-full border border-emerald-500/40">
+                    {lang === 'id' ? 'Apr 2026 – Sekarang' : 'Apr 2026 – Present'}
+                  </span>
+                  <h3 className="text-lg font-bold text-white mt-2">PT RAJAWALI</h3>
+                  <p className="text-purple-200 text-xs font-semibold">
+                    System Operator Officer • SIM Bank &amp; uCloudlink BMS
+                  </p>
+                  <p className="text-slate-200 text-xs mt-3 leading-relaxed">
+                    {lang === 'id'
+                      ? 'Mengoperasikan dan mengontrol infrastruktur 4 slot SIM Bank skala live melalui portal manajemen uCloudlink Cloud SIM BMS. Bertanggung jawab atas pemasangan & rotasi fisik ±700 kartu SIM per slot dengan target pengisian rutin 2–3 slot per hari (±1.400–2.100 kartu/hari), pemantauan status slot/ICCID & sinyal, sinkronisasi inventori spreadsheet, serta troubleshooting kendala harian.'
+                      : 'Operate and control a 4-slot live SIM Bank infrastructure via the uCloudlink Cloud SIM BMS portal. Handle physical SIM loading and rotation (~700 SIM cards per slot, replenishing 2–3 slots daily / ~1,400–2,100 cards/day), real-time slot/ICCID & signal monitoring, spreadsheet inventory reconciliation, and daily hardware/network troubleshooting.'}
+                  </p>
                 </div>
-                <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-500/40">
-                  Apr 2026 – Sekarang
-                </span>
-                <h3 className="text-lg font-bold text-white mt-2">PT RAJAWALI</h3>
-                <p className="text-purple-300 text-xs font-semibold">System Operator Officer</p>
-                <p className="text-slate-300 text-xs mt-3 leading-relaxed">
-                  Pengelolaan &amp; pemeliharaan server simbank skala live (99.9% uptime), menjaga ketersediaan stok kartu SIM, sinkronisasi data spreadsheet berkala, dan troubleshooting kendala harian.
-                </p>
+
+                <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap gap-1.5 text-[10px] font-mono text-purple-200">
+                  <span className="px-2 py-0.5 rounded bg-purple-950/80 border border-purple-400/30">uCloudlink BMS</span>
+                  <span className="px-2 py-0.5 rounded bg-purple-950/80 border border-purple-400/30">4 Slot (~700 SIM/Slot)</span>
+                  <span className="px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-400/30 text-emerald-300">
+                    {lang === 'id' ? '2–3 Slot / Hari' : '2–3 Slots / Day'}
+                  </span>
+                </div>
               </div>
 
               <div className="relative bg-white/5 border border-purple-500/30 hover:border-purple-400 p-5 rounded-2xl backdrop-blur-sm transition-transform hover:-translate-y-1 group">
@@ -1266,24 +1290,35 @@ export default function ElgaMasterPortfolio() {
                   key={photo.id}
                   onClick={() => setActivePhotoIdx(pIdx)}
                   aria-label={`Perbesar foto ${photo.title}`}
-                  className={`relative bg-white p-3.5 pb-5 rounded-md shadow-polaroid border border-stone-200 ${photo.rotation} hover:rotate-0 transition-all duration-300 flex flex-col justify-between cursor-pointer group hover:shadow-xl text-left`}
+                  className={`relative bg-white p-3.5 pb-5 rounded-md shadow-polaroid border border-stone-200 ${photo.rotation} hover:rotate-0 transition-all duration-300 flex flex-col justify-between cursor-pointer group hover:shadow-xl text-left ${
+                    photo.wideDesktop ? 'lg:col-span-2' : ''
+                  }`}
                 >
                   <div className={`${photo.tape} absolute ${photo.tapePosition} z-20`} />
 
-                  <div className="relative w-full aspect-square rounded-sm overflow-hidden bg-stone-900 border border-slate-200">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={photo.url}
-                      alt={photo.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <span className={`absolute bottom-1 right-1.5 font-mono text-[9px] font-bold px-1.5 py-0.5 rounded shadow-sm ${photo.tagColor}`}>
-                      {photo.tag}
-                    </span>
-                    <span className="absolute top-1 left-1.5 bg-black/60 text-white font-mono text-[8px] px-1 py-0.5 rounded">
-                      #{String(pIdx + 1).padStart(2, '0')}
-                    </span>
+                  <div className={photo.frameAspect && !photo.wideDesktop ? 'w-full sm:flex-1 flex items-center justify-center sm:py-2' : 'w-full'}>
+                    <div
+                      className={`relative w-full ${
+                        photo.frameAspect || 'aspect-[3/4]'
+                      } rounded-sm overflow-clip bg-stone-900 border border-slate-200 shadow-sm`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={photo.url}
+                        alt={photo.title}
+                        width={photo.width || 720}
+                        height={photo.height || 1280}
+                        loading="lazy"
+                        style={{ objectPosition: photo.objectPosition || '50% 35%' }}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <span className={`absolute bottom-1 right-1.5 font-mono text-[9px] font-bold px-1.5 py-0.5 rounded shadow-sm ${photo.tagColor}`}>
+                        {photo.tag}
+                      </span>
+                      <span className="absolute top-1 left-1.5 bg-black/60 text-white font-mono text-[8px] px-1 py-0.5 rounded">
+                        #{String(pIdx + 1).padStart(2, '0')}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="mt-3 w-full bg-[#fef08a] p-2.5 rounded-sm border border-yellow-300 -rotate-[0.5deg]">
@@ -1595,7 +1630,7 @@ export default function ElgaMasterPortfolio() {
                 elga&apos;s PORTFOLIO
               </div>
               <span className="text-xs text-slate-400">
-                © 2026 Elga Alfareza, S.Kom. • Universitas Bumigora • Mataram, NTB
+                © 2026 Elga Alfareza, S.Kom. • Univ. Bumigora • Denpasar, Bali (Asal: Sumbawa Besar, NTB)
               </span>
             </div>
 

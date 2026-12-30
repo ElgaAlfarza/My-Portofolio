@@ -31,6 +31,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     color-scheme: light;
     accent-color: var(--color-brand);
     scrollbar-width: thin;
@@ -486,6 +487,10 @@ textarea.scrapbook-input:where(:user-valid, .user-valid-fallback) {
 }
 
 @media print {
+  @page {
+    size: A4;
+    margin: 9mm 11mm;
+  }
   .no-print {
     display: none !important;
   }
